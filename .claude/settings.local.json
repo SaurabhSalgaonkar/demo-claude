@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node server.js:*)",
+      "Bash(node --trace-warnings server.js:*)",
+      "Bash(lsof:*)",
+      "Bash(pkill:*)",
+      "Bash(timeout 3 node:*)",
+      "Bash(echo:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
