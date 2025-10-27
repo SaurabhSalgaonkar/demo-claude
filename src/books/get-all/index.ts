@@ -15,7 +15,7 @@ async function getClient() {
 async function handler(): Promise<any> {
   let response: any;
   try {
-    const client = await getClient();
+    const client: any = await getClient();
 
     const params = {
       TableName: process.env.TABLE || 'books'

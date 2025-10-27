@@ -7,14 +7,18 @@
       "rootDir": "./",
       "strict": true,
       "noImplicitAny": false,
+      "allowJs": true,
       "resolveJsonModule": true,
       "moduleResolution": "node"
     },
+    "include": [
+      "index.ts"
+    ],
     "exclude": [
       "node_modules",
       "**/*.spec.ts",
       "dist",
-      
+      "*.js"
     ]
   }
 
