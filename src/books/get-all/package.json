@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Lambda function to get all books",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "build": "tsc",
     "test": "mocha -r ts-node/register ./tests/*.spec.ts"
@@ -28,7 +29,8 @@
     "uuid": "^11.1.0"
   },
   "dependencies": {
-    "aws-sdk": "^2.1692.0",
-    "aws-xray-sdk-core": "^3.10.3"
+    "aws-xray-sdk-core": "^3.10.3",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0"
   }
 }

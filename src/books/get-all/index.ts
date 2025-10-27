@@ -1,36 +1,29 @@
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: MIT-0
 
-import { APIGatewayProxyResult } from 'aws-lambda';
-import * as AWSCore from 'aws-sdk';
-import * as AWSXRay from 'aws-xray-sdk-core';
+import 'dotenv/config';
+// @ts-ignore - local-db.js is a JavaScript file without type declarations
+import localDB from './local-db.js';
 
-let AWS;
-
-const ddbOptions: AWSCore.DynamoDB.Types.ClientConfiguration = {
-  apiVersion: '2012-08-10'
-};
-
-// https://github.com/awslabs/aws-sam-cli/issues/217
-if (process.env.AWS_SAM_LOCAL) {
-  AWS = AWSCore;
-  ddbOptions.endpoint = 'http://dynamodb:8000';
-} else {
-  AWS = AWSXRay.captureAWS(AWSCore);
+async function getClient() {
+  if (process.env.LOCAL_DEV) {
+    console.log('LOCAL_DEV is set, using local database');
+    return localDB;
+  }
 }
 
-async function handler(): Promise<APIGatewayProxyResult> {
-  let response: APIGatewayProxyResult;
+async function handler(): Promise<any> {
+  let response: any;
   try {
-    const client = new AWS.DynamoDB(ddbOptions);
+    const client = await getClient();
 
-    const params: AWS.DynamoDB.Types.ScanInput = {
+    const params = {
       TableName: process.env.TABLE || 'books'
     };
 
-    const result: AWS.DynamoDB.Types.ScanOutput = await client.scan(params).promise();
+    const result = await client.scan(params).promise();
 
-    const bookDtos = result.Items?.map(item => ({
+    const bookDtos = result.Items?.map((item: any) => ({
       isbn: item['isbn'].S,
       title: item['title'].S,
       year: parseInt(item['year'].N!, 10),
@@ -47,10 +40,11 @@ async function handler(): Promise<APIGatewayProxyResult> {
     };
 
   } catch (e) {
+    console.error('Error in handler:', e);
     response = {
       statusCode: 500,
       headers: {},
-      body: ''
+      body: JSON.stringify({ error: 'Internal server error' })
     };
   }
   return response;
