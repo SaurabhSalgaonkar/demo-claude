@@ -1,7 +1,6 @@
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: MIT-0
 
-import { handler as createHandler } from './books/create/index.js';
 import { handler as getAllHandler } from './books/get-all/index.js';
 
 async function handler(event: any): Promise<any> {
@@ -12,8 +11,6 @@ async function handler(event: any): Promise<any> {
   // Route to appropriate handler based on HTTP method and resource
   if (httpMethod === 'GET' && resource === '/books') {
     return await getAllHandler();
-  } else if (httpMethod === 'POST' && resource === '/books') {
-    return await createHandler(event);
   } else if (httpMethod === 'GET' && resource === '/books/{id}') {
     // TODO: Implement get by ID handler
     return {
