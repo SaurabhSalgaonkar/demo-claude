@@ -1,23 +1,21 @@
 // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 // SPDX-License-Identifier: MIT-0
 
+import 'dotenv/config';
 import { APIGatewayProxyResult } from 'aws-lambda';
-import * as AWSCore from 'aws-sdk';
-import * as AWSXRay from 'aws-xray-sdk-core';
+import * as AWS from 'aws-sdk';
 
-let AWS;
-
-const ddbOptions: AWSCore.DynamoDB.Types.ClientConfiguration = {
+const ddbOptions: AWS.DynamoDB.Types.ClientConfiguration = {
   apiVersion: '2012-08-10'
 };
 
 // https://github.com/awslabs/aws-sam-cli/issues/217
 if (process.env.AWS_SAM_LOCAL) {
-  AWS = AWSCore;
   ddbOptions.endpoint = 'http://dynamodb:8000';
-} else {
-  AWS = AWSXRay.captureAWS(AWSCore);
 }
+
+// Note: XRay tracing is disabled for local development
+// In production Lambda environment, enable XRay through AWS Lambda configuration
 
 async function handler(event: any): Promise<APIGatewayProxyResult> {
   let response: APIGatewayProxyResult;

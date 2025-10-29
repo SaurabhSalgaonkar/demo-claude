@@ -3,7 +3,7 @@
 
 import 'dotenv/config';
 // @ts-ignore - local-db.js is a JavaScript file without type declarations
-import localDB from './local-db.js';
+import localDB from '../../../local-db.js';
 
 async function getClient() {
   if (process.env.LOCAL_DEV) {
