@@ -1,0 +1,12 @@
+{
+  "resource": "/books/{id}",
+  "path": "/books/978-0132350884",
+  "httpMethod": "PUT",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "pathParameters": {
+    "id": "978-0132350884"
+  },
+  "body": "{\"title\":\"Clean Code - Updated Edition\",\"year\":2020,\"author\":\"Robert C. Martin\",\"publisher\":\"Prentice Hall\",\"rating\":5,\"pages\":500}"
+}

@@ -1,0 +1,12 @@
+{
+  "resource": "/books/{id}",
+  "path": "/books/978-0132350884",
+  "httpMethod": "PUT",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "pathParameters": {
+    "id": "978-0132350884"
+  },
+  "body": "{\"rating\":4,\"pages\":480}"
+}

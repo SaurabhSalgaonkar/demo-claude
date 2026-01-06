@@ -1,0 +1,12 @@
+{
+  "resource": "/books/{id}",
+  "path": "/books/999-9999999999",
+  "httpMethod": "PUT",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "pathParameters": {
+    "id": "999-9999999999"
+  },
+  "body": "{\"title\":\"Nonexistent Book\",\"year\":2020,\"author\":\"Unknown\",\"publisher\":\"Unknown\",\"rating\":3,\"pages\":300}"
+}
