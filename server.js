@@ -25,6 +25,55 @@ app.get('/books', async (req, res) => {
   }
 });
 
+app.get('/books/:id', async (req, res) => {
+  try {
+    const event = {
+      httpMethod: 'GET',
+      resource: '/books/{id}',
+      pathParameters: {
+        id: req.params.id
+      }
+    };
+    const result = await invokeLambda(handler, event);
+    res.status(result.statusCode).json(JSON.parse(result.body));
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.put('/books/:id', async (req, res) => {
+  try {
+    const event = {
+      httpMethod: 'PUT',
+      resource: '/books/{id}',
+      pathParameters: {
+        id: req.params.id
+      },
+      body: JSON.stringify(req.body)
+    };
+    const result = await invokeLambda(handler, event);
+    res.status(result.statusCode).json(JSON.parse(result.body));
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.delete('/books/:id', async (req, res) => {
+  try {
+    const event = {
+      httpMethod: 'DELETE',
+      resource: '/books/{id}',
+      pathParameters: {
+        id: req.params.id
+      }
+    };
+    const result = await invokeLambda(handler, event);
+    res.status(result.statusCode).json(JSON.parse(result.body));
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
 app.listen(port, () => {
   console.log(`Books API running at http://localhost:${port}`);
 });
