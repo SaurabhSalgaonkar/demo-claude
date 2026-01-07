@@ -20,6 +20,7 @@
     "src/**/*.ts",
     "src/books/create/**/*.ts",
     "src/books/get-all/**/*.ts",
+    "src/books/update/**/*.ts",
     "src/books/create-pre-traffic/**/*.ts"
   ],
   "exclude": [

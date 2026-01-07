@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT-0
 
 import { handler as getAllHandler } from './books/get-all/index.js';
+import { handler as updateHandler } from './books/update/index.js';
 
 async function handler(event: any): Promise<any> {
   console.log('Event:', JSON.stringify(event, null, 2));
@@ -19,12 +20,7 @@ async function handler(event: any): Promise<any> {
       body: JSON.stringify({ message: 'Get by ID not implemented yet' })
     };
   } else if (httpMethod === 'PUT' && resource === '/books/{id}') {
-    // TODO: Implement update handler
-    return {
-      statusCode: 501,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: 'Update not implemented yet' })
-    };
+    return await updateHandler(event);
   } else if (httpMethod === 'DELETE' && resource === '/books/{id}') {
     // TODO: Implement delete handler
     return {
